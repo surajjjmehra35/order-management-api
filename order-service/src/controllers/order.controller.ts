@@ -10,6 +10,7 @@ import {
 } from "../services/order.service";
 
 const handleError = (res: Response, error: unknown) => {
+  console.error("ORDER SERVICE ERROR:", error);
   const message = error instanceof Error
     ? error.message
     : "Internal server error";

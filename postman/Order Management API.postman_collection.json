@@ -8,11 +8,11 @@
   "variable": [
     {
       "key": "baseAuthUrl",
-      "value": "http://localhost:3000"
+      "value": "https://order-management-auth.onrender.com"
     },
     {
       "key": "baseOrderUrl",
-      "value": "http://localhost:3001"
+      "value": "https://order-management-order.onrender.com"
     },
     {
       "key": "token",

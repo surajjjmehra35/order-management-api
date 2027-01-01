@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseOrderUrl}}/api/orders/{{orderId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "items": [
+        {
+          "product_name": "Laptop",
+          "quantity": 1,
+          "price": 60000
+        },
+        {
+          "product_name": "Keyboard",
+          "quantity": 1,
+          "price": 1500
+        }
+      ]
+    }
+order: 4000

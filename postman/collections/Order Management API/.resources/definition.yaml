@@ -1,0 +1,14 @@
+$kind: collection
+description: API collection for Authentication and Order Management microservices.
+variables:
+  baseAuthUrl: https://order-management-auth.onrender.com
+  baseOrderUrl: https://order-management-order.onrender.com
+  token: ""
+  orderId: ""
+  cancelOrderId: ""
+auth:
+  - id: a6cb73fe-c671-4feb-8401-1d7a70e869ad
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"

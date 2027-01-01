@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseAuthUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "test@example.com",
+      "password": "Password123"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      const data = pm.response.json();
+      const token = data.token || data.accessToken || data.data?.token;
+      if (token) {
+        pm.collectionVariables.set('token', token);
+        console.log('JWT token saved successfully');
+      } else {
+        console.log('Token not found. Check the login response field name.');
+      }
+    language: text/javascript
+order: 2000

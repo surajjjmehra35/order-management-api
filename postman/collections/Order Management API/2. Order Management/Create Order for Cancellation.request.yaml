@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseOrderUrl}}/api/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "items": [
+        {
+          "product_name": "Headphones",
+          "quantity": 1,
+          "price": 2000
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const data = pm.response.json();
+      const id = data.id || data.order?.id || data.data?.id;
+      if (id) {
+        pm.collectionVariables.set('cancelOrderId', id);
+        console.log('Cancellation test order ID saved:', id);
+      }
+    language: text/javascript
+order: 7000
