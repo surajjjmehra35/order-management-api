@@ -350,4 +350,32 @@ Possible improvements for a production version include:
 
 The Authentication Service and Order Service have been implemented and tested locally. The Shopify webhook component is provided as a separate system design document.
 
+## 16. Live Deployment
+
+Both backend microservices are deployed and publicly accessible using Render.
+
+### Auth Service
+- **Live URL:** https://order-management-auth.onrender.com
+- **Health Check:** https://order-management-auth.onrender.com/health
+- **Responsibilities:** User registration, login and JWT authentication.
+
+### Order Service
+- **Live URL:** https://order-management-order.onrender.com
+- **Health Check:** https://order-management-order.onrender.com/health
+- **Responsibilities:** Order creation, retrieval, updating, cancellation and status management.
+
+### Database
+- PostgreSQL hosted on Neon.
+- Separate databases are used for authentication and order management.
+
+### API Testing
+The exported Postman collection is available at:
+
+`postman/Order Management API.postman_collection.json`
+
+The collection includes requests for authentication and order management endpoints. The live deployment URLs are configured in the collection variables.
+
+### Deployment Verification
+Both services have been deployed successfully and their health endpoints have been verified. Registration, login, order creation and order retrieval have also been tested against the live deployment.
+
 **Author:** [Suraj Mehra]
